@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: super-review
+  profiles:
+    include: secret
+  datasource:
+    url: jdbc:postgresql://localhost:5432/superreview
+    username: postgres
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+  ai:
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1024
+        initialize-schema: true
+    openai:
+      base-url: https://api.deepseek.com
+      api-key: ${DEEPSEEK_API_KEY:}
+      chat:
+        options:
+          model: deepseek-v4-flash
+      embedding:
+        enabled: false
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+server:
+  port: 8080
